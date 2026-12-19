@@ -2,9 +2,15 @@ package practise;
 
 import java.util.*;
 
+
 public class DictionaryService {
-    private final Map<String, List<String>> dictionary = new LinkedHashMap<>();
-    public void addWord(String englishWord,String russianWord) {
+    private final Map<String, LinkedHashSet<String>> dictionary = new LinkedHashMap<>();
+    public enum Result{
+        ADD_NEW_WORD,
+        ADD_NEW_TRANSLATION,
+        DUPLICATE
+    }
+    public Result addWord(String englishWord,String russianWord) {
         if(englishWord == null || russianWord == null){
             throw new NullPointerException("Both words must be non-null.");
         }
@@ -14,20 +20,20 @@ public class DictionaryService {
         englishWord = englishWord.trim().toLowerCase(Locale.ROOT);
         russianWord = russianWord.trim().toLowerCase(Locale.ROOT);
         if (dictionary.containsKey(englishWord)){
-            List<String> existingRussianWords = dictionary.get(englishWord);
-            for (String word : existingRussianWords) {
-                if (word.equals(russianWord)) {
-                    return;
-                }
+            if(dictionary.get(englishWord).add(russianWord)){
+                return Result.ADD_NEW_TRANSLATION;
+            }else{
+                return Result.DUPLICATE;
             }
-            existingRussianWords.add(russianWord);
+
         } else {
-            List<String> russianWords = new ArrayList<>();
+            LinkedHashSet<String> russianWords = new LinkedHashSet<>();
             russianWords.add(russianWord);
             dictionary.put(englishWord, russianWords);
+            return Result.ADD_NEW_WORD;
         }
     }
-    public List<String> searchTranslation(String englishWord){
+    public Set<String> searchTranslation(String englishWord){
         if (englishWord == null){
             throw new NullPointerException("Word must be non-null");
         }
@@ -35,8 +41,11 @@ public class DictionaryService {
             throw new IllegalArgumentException("Word must be non-empty");
         }
         englishWord = englishWord.trim().toLowerCase(Locale.ROOT);
-        List<String>copy =  dictionary.getOrDefault(englishWord, Collections.emptyList());
-        return Collections.unmodifiableList(copy);
+        Set<String>original = dictionary.get(englishWord);
+        if (original == null){
+            return Collections.emptySet();
+        }
+        return Collections.unmodifiableSet(new LinkedHashSet<>(original));
     }
     public boolean removeWord(String englishWord){
         if (englishWord == null){
@@ -48,10 +57,10 @@ public class DictionaryService {
         englishWord = englishWord.trim().toLowerCase(Locale.ROOT);
         return dictionary.remove(englishWord) != null;
     }
-    public Map<String,List<String>> getDictionary(){
-        Map<String,List<String>>copy = new LinkedHashMap<>();
-        for (Map.Entry<String,List<String>>entry : dictionary.entrySet()){
-            copy.put(entry.getKey(),List.copyOf(entry.getValue()));
+    public Map<String,Set<String>> getDictionary(){
+        Map<String,Set<String>>copy = new LinkedHashMap<>();
+        for (Map.Entry<String,LinkedHashSet<String>>entry : dictionary.entrySet()){
+            copy.put(entry.getKey(),Collections.unmodifiableSet(new LinkedHashSet<>(entry.getValue())));
         }
         return Collections.unmodifiableMap(copy);
     }

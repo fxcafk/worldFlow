@@ -1,8 +1,6 @@
 package practise;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 public class UI {
     public static void main(String[] args) {
@@ -18,28 +16,32 @@ public class UI {
         this.dictionaryService = dictionaryService;
     }
     private void displayDictionary(){
-        Map<String, List<String>> dictionary = dictionaryService.getDictionary();
+        Map<String, Set<String>> dictionary = dictionaryService.getDictionary();
         if(dictionary.isEmpty()){
             System.out.println("The dictionary is currently empty.");
             return;
         }
-        for (Map.Entry<String, List<String>> entry : dictionary.entrySet()) {
+        for (Map.Entry<String, Set<String>> entry : dictionary.entrySet()) {
             System.out.println(entry.getKey() + ": " + entry.getValue());
         }
         System.out.println("Total words :" + dictionaryService.getUniqueWordCount());
     }
     private void handleAddWord(){
         while(true){
-            System.out.println("Enter English word (Back to return to menu)");
-            String englishWord = scanner.nextLine();
-            if (englishWord.equals("Back")){
+            System.out.println("Enter English word (/back to return to menu)");
+            String englishWord = scanner.nextLine().strip();
+            if (englishWord.equals("/back")){
                 break;
             }
             System.out.println("Enter Russian word");
-            String russianWord = scanner.nextLine();
+            String russianWord = scanner.nextLine().strip();
             try{
-                dictionaryService.addWord(englishWord,russianWord);
-                System.out.println("Word added successfully!");
+                DictionaryService.Result status = dictionaryService.addWord(englishWord,russianWord);
+                switch (status){
+                    case ADD_NEW_WORD -> System.out.println("Word added successfully!");
+                    case ADD_NEW_TRANSLATION -> System.out.println("Translation added successfully!");
+                    case DUPLICATE -> System.out.println("Duplicate!");
+                }
             }catch(IllegalArgumentException | NullPointerException e){
                 System.out.println("Error" + e.getMessage());
             }
@@ -49,7 +51,7 @@ public class UI {
         System.out.println("Choose English word to translate");
         try{
             String englishWord = scanner.nextLine();
-            List<String>translate = dictionaryService.searchTranslation(englishWord);
+            Set<String> translate = dictionaryService.searchTranslation(englishWord);
             if (translate.isEmpty()){
                 System.out.println("Word not found in dictionary");
             }else{
