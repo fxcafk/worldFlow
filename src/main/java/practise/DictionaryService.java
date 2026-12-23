@@ -67,4 +67,11 @@ public class DictionaryService {
     public int getUniqueWordCount(){
         return dictionary.size();
     }
+    public List<WordEntry>getWordEntries(){
+        List<WordEntry>wordEntries = new ArrayList<>();
+        for (Map.Entry<String,LinkedHashSet<String>>entry : dictionary.entrySet()){
+            wordEntries.add(new WordEntry(entry.getKey(),entry.getValue()));
+        }
+        return Collections.unmodifiableList(wordEntries);
+    }
 }
