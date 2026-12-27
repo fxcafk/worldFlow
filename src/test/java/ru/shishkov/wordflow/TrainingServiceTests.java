@@ -84,7 +84,7 @@ public class TrainingServiceTests {
         mistakes.add(new Mistakes("cat", "Собака", Set.of("Кот")));
         ResultTraining resultTraining = new ResultTraining(1, 0, 1, 0.0, mistakes);
         mistakes.clear();
-        assertEquals(1, resultTraining.total());
+        assertEquals(1, resultTraining.mistakes().size());
     }
 
     @Test
@@ -105,4 +105,59 @@ public class TrainingServiceTests {
         assertFalse(entry.translations().contains("собака"));
 
     }
+    @Test
+    void checkMistakeTranslationsAreImmutable() {
+        Set<String> translations = new HashSet<>(Set.of("Кот"));
+        Mistakes mistake = new Mistakes("cat", "Собака", translations);
+        translations.clear();
+        assertEquals(1, mistake.translations().size());
+    }
+    @Test
+    void checkBlankAndNullAnswers() {
+        DictionaryService dictionaryService = new DictionaryService();
+        dictionaryService.addWord("Promise", "обещание");
+        TrainingService trainingService = new TrainingService(dictionaryService.getWordEntries());
+
+        assertThrows(IllegalArgumentException.class, () -> trainingService.checkAnswer("   "));
+        assertThrows(NullPointerException.class, () -> trainingService.checkAnswer(null));
+    }
+
+    @Test
+    void checkMultipleTranslationsAccepted() {
+        List<WordEntry> entries = List.of(
+                new WordEntry("run", Set.of("бежать", "запускать"))
+        );
+        TrainingService trainingService = new TrainingService(entries);
+
+        assertTrue(trainingService.checkAnswer("запускать"));
+        assertEquals(1, trainingService.getResult().correct());
+    }
+
+    @Test
+    void checkResultAccuracyAndMistakesDetails() {
+        List<WordEntry> entries = List.of(
+                new WordEntry("cat", Set.of("кот")),
+                new WordEntry("dog", Set.of("собака"))
+        );
+        TrainingService trainingService = new TrainingService(entries);
+
+
+        String firstWord = trainingService.getEnglishWord();
+        if (firstWord.equals("cat")) {
+            assertTrue(trainingService.checkAnswer("кот"));
+            assertFalse(trainingService.checkAnswer("птица"));
+        } else {
+            assertTrue(trainingService.checkAnswer("собака"));
+            assertFalse(trainingService.checkAnswer("птица"));
+        }
+
+        ResultTraining result = trainingService.getResult();
+        assertEquals(2, result.total());
+        assertEquals(1, result.correct());
+        assertEquals(1, result.incorrect());
+        assertEquals(50.0, result.accuracy(), 0.01);
+        assertEquals(1, result.mistakes().size());
+        assertEquals("птица", result.mistakes().get(0).mistake());
+    }
+
 }

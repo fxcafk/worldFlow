@@ -2,4 +2,8 @@ package practise;
 
 import java.util.Set;
 
-public record Mistakes(String englishWord, String mistake, Set<String> translations){}
+public record Mistakes(String englishWord, String mistake, Set<String> translations){
+    public Mistakes{
+        translations = Set.copyOf(translations);
+    }
+}
