@@ -6,8 +6,14 @@ public class TrainingService {
    private final List<WordEntry>wordEntries;
    private int currentIndex =0;
    private int countIndex = 0;
-   private final List<String>mistakes = new ArrayList<>();
+   private final List<Mistakes>mistakes = new ArrayList<>();
    public TrainingService(List<WordEntry>entries){
+       if(entries == null){
+           throw new NullPointerException();
+       }
+       if(entries.isEmpty()){
+           throw new IllegalArgumentException("List can not be empty!");
+       }
        this.wordEntries = new ArrayList<>(entries);
        Collections.shuffle(wordEntries);
    }
@@ -18,17 +24,11 @@ public class TrainingService {
        if (!hasNext()){
            throw new IllegalArgumentException("No more words in training!");
        }
-       if (wordEntries.isEmpty()){
-           throw new IllegalArgumentException("Dictionary can not be empty!");
-       }
        return wordEntries.get(currentIndex).englishWord();
     }
     public boolean checkAnswer(String answer){
         if (!hasNext()){
            throw new IllegalArgumentException("The training finished!");
-        }
-        if (wordEntries.isEmpty()){
-            throw new IllegalArgumentException("Dictionary can not be empty!");
         }
         if (answer == null){
             throw new NullPointerException("Answer can not be null!");
@@ -40,11 +40,11 @@ public class TrainingService {
         Set<String>translations = wordEntries.get(currentIndex).translations();
         boolean check = translations.contains(cleanAnswer);
         if (check){
+            currentIndex++;
             countIndex++;
             return true;
         }
-        mistakes.add(wordEntries.get(currentIndex).englishWord());
-        mistakes.add(cleanAnswer);
+        mistakes.add(new Mistakes(wordEntries.get(currentIndex).englishWord(),cleanAnswer,translations));
         currentIndex++;
         return false;
     }
@@ -54,12 +54,14 @@ public class TrainingService {
     public int getSize(){
        return wordEntries.size();
     }
-    public List<String>getMistakes(){
-       return Collections.unmodifiableList(new ArrayList<>(mistakes));
+    public int getCurrenQuestion(){return currentIndex+1;}
+    public ResultTraining getResult(){
+       int total = getSize();
+       int correct = getCountIndex();
+       int incorrect = total - correct;
+       double accuracy =total == 0 ? 0.0 : ((double) correct / total) * 100;
+       List<Mistakes>newMistakes = List.copyOf(mistakes);
+       return new ResultTraining(total,correct,incorrect,accuracy,newMistakes);
     }
 }
-record WordEntry(String englishWord, Set<String> translations){
-    WordEntry{
-        translations = Set.copyOf(translations);
-    }
-}
+
