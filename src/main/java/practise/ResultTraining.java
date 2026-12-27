@@ -1,0 +1,14 @@
+package practise;
+
+import java.util.List;
+
+public record ResultTraining(int total,
+                             int correct,
+                             int incorrect,
+                             double accuracy,
+                             List<Mistakes> mistakes
+              ){
+    public ResultTraining {
+        mistakes = List.copyOf(mistakes);
+    }
+}
