@@ -35,7 +35,7 @@ public class DictionaryTests {
         dictionaryService.addWord("apple","яблоко");
         dictionaryService.addWord("apple","яблоко");
         Set<String>copy = dictionaryService.searchTranslation("apple");
-        assertEquals(1,dictionaryService.getUniqueWordCount());
+        assertEquals(1,copy.size());
     }
     @Test
     void checkIgnoreRegistr(){ // проверка регистра
@@ -43,6 +43,7 @@ public class DictionaryTests {
         dictionaryService.addWord("Journey","путешествие");
         dictionaryService.addWord("JOURNEY","ПУТЕШЕСТВИЕ");
         assertEquals(1,dictionaryService.getUniqueWordCount());
+        assertEquals(1, dictionaryService.searchTranslation("journey").size());
 
     }
     @Test
@@ -61,9 +62,9 @@ public class DictionaryTests {
         service.addWord("apple", "яблоня");
         service.addWord("banana", "банан");
         Map<String,Set<String>> map = service.getDictionary();
-        Set<String>words = new LinkedHashSet<>(map.keySet());
-        assertEquals(Set.of("zebra","apple","banana"),words);
-        assertEquals(Set.of("яблоко","яблоня"),service.searchTranslation("apple"));
+        assertEquals(List.of("zebra", "apple", "banana"), new ArrayList<>(map.keySet()));
+        assertEquals(List.of("яблоко", "яблоня"), new ArrayList<>(service.searchTranslation("apple")));
+        assertEquals(List.of("яблоко", "яблоня"), new ArrayList<>(map.get("apple")));
     }
     @Test
     void checkProtection(){ //проверка защиты мэпа
@@ -76,6 +77,12 @@ public class DictionaryTests {
         assertThrows(UnsupportedOperationException.class,()->copyList.add("щенок"));
 
         assertEquals(Set.of("собака"),dictionaryService.searchTranslation("dog"));
+        dictionaryService.addWord("dog", "щенок");
+        dictionaryService.addWord("cat", "кот");
+
+        assertEquals(1, copy.size());
+        assertEquals(Set.of("собака"), copy.get("dog"));
+        assertEquals(Set.of("собака"), copyList);
     }
     @Test
     void checkRemove(){
@@ -86,4 +93,15 @@ public class DictionaryTests {
         assertFalse(dictionaryService.removeWord("apple"));
         assertEquals(0,dictionaryService.getUniqueWordCount());
     }
+    @Test
+    void checkSearchMissingWord() {
+        DictionaryService dictionaryService = new DictionaryService();
+        dictionaryService.addWord("dog", "собака");
+
+        Set<String> result = dictionaryService.searchTranslation("unknown");
+        assertNotNull(result);
+        assertTrue(result.isEmpty());
+        assertThrows(UnsupportedOperationException.class, () -> result.add("тест"));
+    }
+
 }
