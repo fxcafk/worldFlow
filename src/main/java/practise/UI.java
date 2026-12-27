@@ -1,5 +1,7 @@
 package practise;
 
+
+import java.sql.SQLOutput;
 import java.util.*;
 
 public class UI {
@@ -25,6 +27,46 @@ public class UI {
             System.out.println(entry.getKey() + ": " + entry.getValue());
         }
         System.out.println("Total words :" + dictionaryService.getUniqueWordCount());
+    }
+    private void startTraining(){
+        TrainingService trainingService;
+        try{
+            trainingService= new TrainingService(dictionaryService.getWordEntries());
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+            return;
+        }
+        System.out.println("Training started!");
+        while(trainingService.hasNext()){
+            String englishWord = trainingService.getEnglishWord();
+            System.out.println("Question " +trainingService.getCurrenQuestion() + "/" +trainingService.getSize());
+            System.out.println(englishWord);
+            System.out.print("Your answer: ");
+            String answer = scanner.nextLine();
+            if (answer.isBlank()) {
+                System.out.println("Answer cannot be empty. Try again!");
+                continue;
+            }
+            boolean check = trainingService.checkAnswer(answer);
+
+            System.out.println(check ? "Correct!" : "Incorrect!");
+        }
+        System.out.println("Training completed!");
+        showResult(trainingService.getResult());
+    }
+    private void showResult(ResultTraining resultTraining){
+        System.out.println("Total: " + resultTraining.total());
+        System.out.println("Correct: " + resultTraining.correct());
+        System.out.println("Incorrect: " + resultTraining.incorrect());
+        System.out.println("Accuracy: " + resultTraining.accuracy());
+
+        if (!resultTraining.mistakes().isEmpty()){
+            System.out.println("Mistakes:");
+            for (Mistakes mistake : resultTraining.mistakes()){
+                System.out.println(mistake.englishWord() + "-" + mistake.mistake());
+                System.out.println("Correct answer: " + mistake.translations());
+            }
+        }
     }
     private void handleAddWord(){
         while(true){
@@ -87,6 +129,7 @@ public class UI {
         System.out.println("4. Display the dictionary");
         System.out.println("5. Show count unique words");
         System.out.println("6. Exit");
+        System.out.println("7. Training");
     }
     private void start(){
         boolean check = true;
@@ -104,6 +147,7 @@ public class UI {
                     System.out.println("Exiting");
                     check = false;
                 }
+                case 7-> startTraining();
                 default -> System.out.println("Invalid option. Please try again.");
             }
         }
