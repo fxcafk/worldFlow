@@ -17,8 +17,8 @@ public class DictionaryService {
         if (englishWord.isBlank() || russianWord.isBlank()){
             throw new IllegalArgumentException("Both words must be non-empty.");
         }
-        englishWord = englishWord.trim().toLowerCase(Locale.ROOT);
-        russianWord = russianWord.trim().toLowerCase(Locale.ROOT);
+        englishWord = normalized(englishWord);
+        russianWord = normalized(russianWord);
         if (dictionary.containsKey(englishWord)){
             if(dictionary.get(englishWord).add(russianWord)){
                 return Result.ADD_NEW_TRANSLATION;
@@ -40,7 +40,7 @@ public class DictionaryService {
         if (englishWord.isBlank()){
             throw new IllegalArgumentException("Word must be non-empty");
         }
-        englishWord = englishWord.trim().toLowerCase(Locale.ROOT);
+        englishWord =normalized(englishWord);
         Set<String>original = dictionary.get(englishWord);
         if (original == null){
             return Collections.emptySet();
@@ -54,7 +54,7 @@ public class DictionaryService {
         if (englishWord.isBlank()){
             throw new IllegalArgumentException("Word must be nom-empty");
         }
-        englishWord = englishWord.trim().toLowerCase(Locale.ROOT);
+        englishWord = normalized(englishWord);
         return dictionary.remove(englishWord) != null;
     }
     public Map<String,Set<String>> getDictionary(){
@@ -73,5 +73,8 @@ public class DictionaryService {
             wordEntries.add(new WordEntry(entry.getKey(),entry.getValue()));
         }
         return Collections.unmodifiableList(wordEntries);
+    }
+    private String normalized(String rowString){
+        return rowString.trim().toLowerCase(Locale.ROOT);
     }
 }

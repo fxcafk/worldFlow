@@ -20,7 +20,7 @@ public class DictionaryTests {
         assertEquals(DictionaryService.Result.DUPLICATE,duplicate);
     }
     @Test
-    void checkAdditionallyWords(){ //Одно слово может иметь несколько переводов
+    void checkAdditionallyWords(){
         DictionaryService dictionaryService = new DictionaryService();
         dictionaryService.addWord("run","бежать");
         dictionaryService.addWord("run","запускать");

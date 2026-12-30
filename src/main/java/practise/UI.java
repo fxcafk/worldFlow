@@ -38,6 +38,14 @@ public class UI {
         }
         System.out.println("Training started!");
         while(trainingService.hasNext()){
+            String command = scanner.nextLine().trim();
+
+            if (command.equals("/check")) {
+                showResult(trainingService.getResult());
+            } else if (!command.equals("/skip")) {
+                System.out.println("Unknown command. Try again!");
+                continue;
+            }
             String englishWord = trainingService.getEnglishWord();
             System.out.println("Question " +trainingService.getCurrenQuestion() + "/" +trainingService.getSize());
             System.out.println(englishWord);
@@ -56,6 +64,7 @@ public class UI {
     }
     private void showResult(ResultTraining resultTraining){
         System.out.println("Total: " + resultTraining.total());
+        System.out.println("Accepted: " + resultTraining.accepted());
         System.out.println("Correct: " + resultTraining.correct());
         System.out.println("Incorrect: " + resultTraining.incorrect());
         System.out.println("Accuracy: " + resultTraining.accuracy());

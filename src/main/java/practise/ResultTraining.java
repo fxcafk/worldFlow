@@ -3,6 +3,7 @@ package practise;
 import java.util.List;
 
 public record ResultTraining(int total,
+                             int accepted,
                              int correct,
                              int incorrect,
                              double accuracy,

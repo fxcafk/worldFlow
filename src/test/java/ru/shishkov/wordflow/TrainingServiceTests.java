@@ -63,15 +63,15 @@ public class TrainingServiceTests {
 
         assertFalse(trainingService.hasNext());
 
-        assertThrows(IllegalArgumentException.class, () -> trainingService.getEnglishWord());
-        assertThrows(IllegalArgumentException.class, () -> trainingService.checkAnswer("кот"));
+        assertThrows(IllegalStateException.class, () -> trainingService.getEnglishWord());
+        assertThrows(IllegalStateException.class, () -> trainingService.checkAnswer("кот"));
     }
 
     @Test
     void checkMistakesList() {
         List<Mistakes> original = new ArrayList<>();
         original.add(new Mistakes("Cat", "Собака", Set.of("Кот")));
-        ResultTraining resultTraining = new ResultTraining(1, 0, 1, 0.0, original);
+        ResultTraining resultTraining = new ResultTraining(1,1, 0, 1, 0.0, original);
         assertThrows(UnsupportedOperationException.class,
                 () -> resultTraining.mistakes().add(
                         new Mistakes("dog", "кот", Set.of("Собака"))));
@@ -82,7 +82,7 @@ public class TrainingServiceTests {
     void checkLink() {
         List<Mistakes> mistakes = new ArrayList<>();
         mistakes.add(new Mistakes("cat", "Собака", Set.of("Кот")));
-        ResultTraining resultTraining = new ResultTraining(1, 0, 1, 0.0, mistakes);
+        ResultTraining resultTraining = new ResultTraining(1,1, 0, 1, 0.0, mistakes);
         mistakes.clear();
         assertEquals(1, resultTraining.mistakes().size());
     }
