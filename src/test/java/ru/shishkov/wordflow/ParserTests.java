@@ -4,9 +4,8 @@ import org.junit.jupiter.api.Test;
 import java.net.URI;
 import java.util.List;
 import java.util.Map;
-
+import ru.shishkov.wordflow.util.Parser;
 import static org.junit.jupiter.api.Assertions.*;
-import practise.*;
 
 class ParserTest {
 

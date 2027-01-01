@@ -1,4 +1,8 @@
-package practise;
+package ru.shishkov.wordflow.service;
+
+import ru.shishkov.wordflow.model.Mistakes;
+import ru.shishkov.wordflow.model.ResultTraining;
+import ru.shishkov.wordflow.model.WordEntry;
 
 import java.util.*;
 

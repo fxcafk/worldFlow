@@ -2,7 +2,7 @@ package ru.shishkov.wordflow;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import practise.DictionaryService;
+import ru.shishkov.wordflow.service.DictionaryService;
 
 import java.util.*;
 

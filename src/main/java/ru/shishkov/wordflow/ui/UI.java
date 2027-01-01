@@ -1,7 +1,11 @@
-package practise;
+package ru.shishkov.wordflow.ui;
 
 
-import java.sql.SQLOutput;
+import ru.shishkov.wordflow.model.Mistakes;
+import ru.shishkov.wordflow.model.ResultTraining;
+import ru.shishkov.wordflow.service.DictionaryService;
+import ru.shishkov.wordflow.service.TrainingService;
+
 import java.util.*;
 
 public class UI {
@@ -47,7 +51,7 @@ public class UI {
                 continue;
             }
             String englishWord = trainingService.getEnglishWord();
-            System.out.println("Question " +trainingService.getCurrenQuestion() + "/" +trainingService.getSize());
+            System.out.println("Question " +trainingService. getCurrenQuestion() + "/" +trainingService.getSize());
             System.out.println(englishWord);
             System.out.print("Your answer: ");
             String answer = scanner.nextLine();

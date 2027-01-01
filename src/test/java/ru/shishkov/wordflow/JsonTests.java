@@ -1,13 +1,15 @@
 package ru.shishkov.wordflow;
 import org.junit.jupiter.api.Test;
+import ru.shishkov.wordflow.dto.AddWordRequest;
+import ru.shishkov.wordflow.service.DictionaryService;
+import ru.shishkov.wordflow.dto.AddWordResponse;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.core.JacksonException;
 import static org.junit.jupiter.api.Assertions.*;
-import practise.*;
 public class JsonTests {
     private final ObjectMapper mapper = JsonMapper.builder().build();
-    private final  DictionaryService dictionaryService = new DictionaryService();
+    private final DictionaryService dictionaryService = new DictionaryService();
 
     @Test
     void shouldDeserializeValidRequest() {
@@ -18,7 +20,7 @@ public class JsonTests {
                 }
                 """;
 
-        Dict dto = mapper.readValue(json, Dict.class);
+        AddWordRequest dto = mapper.readValue(json, AddWordRequest.class);
 
         assertEquals("journey", dto.word());
         assertEquals("путешествие", dto.translation());
@@ -26,7 +28,7 @@ public class JsonTests {
 
     @Test
     void shouldSerializeSuccessResponse() {
-        ResultStatus response = new ResultStatus("ADD_NEW_WORD");
+        AddWordResponse response = new AddWordResponse("ADD_NEW_WORD");
 
         String json = mapper.writeValueAsString(response);
 
@@ -37,7 +39,7 @@ public class JsonTests {
     void shouldThrowExceptionOnMalformedJson() {
         String brokenJson = "{\"word\": \"journey\", \"translation\": ";
 
-        assertThrows(JacksonException.class, () -> mapper.readValue(brokenJson, Dict.class));
+        assertThrows(JacksonException.class, () -> mapper.readValue(brokenJson, AddWordRequest.class));
     }
     @Test
     void shouldHandleMissingRequiredField() {
@@ -47,7 +49,7 @@ public class JsonTests {
             }
             """;
 
-        Dict dto = mapper.readValue(jsonWithoutTranslation, Dict.class);
+        AddWordRequest dto = mapper.readValue(jsonWithoutTranslation, AddWordRequest.class);
 
         assertEquals("journey", dto.word());
         assertNull(dto.translation());

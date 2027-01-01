@@ -1,4 +1,6 @@
-package practise;
+package ru.shishkov.wordflow.service;
+
+import ru.shishkov.wordflow.model.WordEntry;
 
 import java.util.*;
 
@@ -17,8 +19,8 @@ public class DictionaryService {
         if (englishWord.isBlank() || russianWord.isBlank()){
             throw new IllegalArgumentException("Both words must be non-empty.");
         }
-        englishWord = normalized(englishWord);
-        russianWord = normalized(russianWord);
+        englishWord = normalize(englishWord);
+        russianWord = normalize(russianWord);
         if (dictionary.containsKey(englishWord)){
             if(dictionary.get(englishWord).add(russianWord)){
                 return Result.ADD_NEW_TRANSLATION;
@@ -40,7 +42,7 @@ public class DictionaryService {
         if (englishWord.isBlank()){
             throw new IllegalArgumentException("Word must be non-empty");
         }
-        englishWord =normalized(englishWord);
+        englishWord =normalize(englishWord);
         Set<String>original = dictionary.get(englishWord);
         if (original == null){
             return Collections.emptySet();
@@ -54,7 +56,7 @@ public class DictionaryService {
         if (englishWord.isBlank()){
             throw new IllegalArgumentException("Word must be nom-empty");
         }
-        englishWord = normalized(englishWord);
+        englishWord = normalize(englishWord);
         return dictionary.remove(englishWord) != null;
     }
     public Map<String,Set<String>> getDictionary(){
@@ -74,7 +76,16 @@ public class DictionaryService {
         }
         return Collections.unmodifiableList(wordEntries);
     }
-    private String normalized(String rowString){
+    private String normalize(String rowString){
         return rowString.trim().toLowerCase(Locale.ROOT);
+    }
+    public static void initDictionery(DictionaryService dictionaryService){
+        dictionaryService.addWord("Apple", "яблоко");
+        dictionaryService.addWord("Sly", "хитрый");
+        dictionaryService.addWord("kind", "добрый");
+        dictionaryService.addWord("run", "бeжать");
+        dictionaryService.addWord("run", "запускать");
+        dictionaryService.addWord("sky", "небо");
+        dictionaryService.addWord("brave", "храбрый");
     }
 }

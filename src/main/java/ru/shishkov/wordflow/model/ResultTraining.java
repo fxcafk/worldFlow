@@ -1,4 +1,4 @@
-package practise;
+package ru.shishkov.wordflow.model;
 
 import java.util.List;
 

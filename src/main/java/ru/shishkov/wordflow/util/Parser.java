@@ -1,4 +1,4 @@
-package practise;
+package ru.shishkov.wordflow.util;
 import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;

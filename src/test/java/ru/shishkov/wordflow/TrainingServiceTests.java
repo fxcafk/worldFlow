@@ -2,7 +2,11 @@ package ru.shishkov.wordflow;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import practise.*;
+import ru.shishkov.wordflow.model.Mistakes;
+import ru.shishkov.wordflow.model.ResultTraining;
+import ru.shishkov.wordflow.model.WordEntry;
+import ru.shishkov.wordflow.service.DictionaryService;
+import ru.shishkov.wordflow.service.TrainingService;
 
 import java.util.ArrayList;
 import java.util.HashSet;

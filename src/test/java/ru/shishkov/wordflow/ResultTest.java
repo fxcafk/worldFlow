@@ -3,9 +3,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import practise.*;
-
-import java.util.*;
+import ru.shishkov.wordflow.model.ResultTraining;
+import ru.shishkov.wordflow.service.DictionaryService;
+import ru.shishkov.wordflow.service.TrainingService;
 
 public class ResultTest {
     DictionaryService dictionaryService;
